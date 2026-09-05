@@ -1,0 +1,43 @@
+import { request } from './client';
+
+export const adminApi = {
+  getDashboard: () => request('/admin/dashboard'),
+  getRequests: (params = {}) => {
+    const query = new URLSearchParams(Object.entries(params).filter(([, value]) => value !== '' && value !== undefined));
+    return request(`/admin/service-requests${query.toString() ? `?${query}` : ''}`);
+  },
+  getRequest: (requestNumber) => request(`/admin/service-requests/${encodeURIComponent(requestNumber)}`),
+  updateRequestStatus: (requestNumber, status) => request(`/admin/service-requests/${encodeURIComponent(requestNumber)}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }),
+  getTechnicians: () => request('/admin/technicians'),
+  createTechnician: (payload) => request('/admin/technicians', { method: 'POST', body: JSON.stringify(payload) }),
+  updateTechnician: (id, payload) => request(`/admin/technicians/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
+  updateTechnicianStatus: (id, active) => request(`/admin/technicians/${id}/status`, { method: 'PATCH', body: JSON.stringify({ active }) }),
+  assignTechnicians: (requestNumber, technicianIds) => request(`/admin/service-requests/${encodeURIComponent(requestNumber)}/technicians`, { method: 'POST', body: JSON.stringify({ technicianIds }) }),
+  getServices: () => request('/admin/services'),
+  createService: (payload) => request('/admin/services', { method: 'POST', body: JSON.stringify(payload) }),
+  updateService: (id, payload) => request(`/admin/services/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
+  updateServiceStatus: (id, active) => request(`/admin/services/${id}/status`, { method: 'PATCH', body: JSON.stringify({ active }) }),
+  deleteService: (id) => request(`/admin/services/${id}`, { method: 'DELETE' }),
+  getQuotations: () => request('/admin/quotations'),
+  getQuotation: (quotationNumber) => request(`/admin/quotations/${encodeURIComponent(quotationNumber)}`),
+  createQuotation: (requestNumber, payload) => request(`/admin/service-requests/${encodeURIComponent(requestNumber)}/quotation`, { method: 'POST', body: JSON.stringify(payload || {}) }),
+  updateQuotation: (quotationNumber, payload) => request(`/admin/quotations/${encodeURIComponent(quotationNumber)}`, { method: 'PUT', body: JSON.stringify(payload || {}) }),
+  sendQuotation: (quotationNumber) => request(`/admin/quotations/${encodeURIComponent(quotationNumber)}/send`, { method: 'POST' }),
+  acceptQuotation: (quotationNumber) => request(`/quotations/${encodeURIComponent(quotationNumber)}/accept`, { method: 'POST' }),
+  rejectQuotation: (quotationNumber) => request(`/quotations/${encodeURIComponent(quotationNumber)}/reject`, { method: 'POST' }),
+  getInvoices: () => request('/admin/invoices'),
+  getInvoice: (invoiceNumber) => request(`/admin/invoices/${encodeURIComponent(invoiceNumber)}`),
+  createInvoice: (requestNumber, payload) => request(`/admin/service-requests/${encodeURIComponent(requestNumber)}/invoice`, { method: 'POST', body: JSON.stringify(payload || {}) }),
+  sendInvoice: (invoiceNumber) => request(`/admin/invoices/${encodeURIComponent(invoiceNumber)}/send`, { method: 'POST' }),
+  getProjects: () => request('/admin/projects'),
+  createProject: (payload) => request('/admin/projects', { method: 'POST', body: JSON.stringify(payload) }),
+  updateProject: (id, payload) => request(`/admin/projects/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
+  deleteProject: (id) => request(`/admin/projects/${id}`, { method: 'DELETE' }),
+  getReviews: () => request('/admin/reviews'),
+  getSettings: () => request('/admin/settings'),
+  updateSettings: (payload) => request('/admin/settings', { method: 'PUT', body: JSON.stringify(payload) }),
+  createReview: (payload) => request('/admin/reviews', { method: 'POST', body: JSON.stringify(payload) }),
+  updateReview: (id, payload) => request(`/admin/reviews/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
+  updateReviewStatus: (id, status) => request(`/admin/reviews/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }),
+  deleteReview: (id) => request(`/admin/reviews/${id}`, { method: 'DELETE' }),
+};
