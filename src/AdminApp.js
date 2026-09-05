@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { adminApi } from './api/adminApi';
 import { getErrorMessage } from './api/client';
 import './AdminApp.css';
@@ -22,6 +22,7 @@ function useFetch(loader, initial = [], deps = []) {
       .then(v => live && setState({ data: unwrap(v), loading: false, error: '' }))
       .catch(e => live && setState({ data: initial, loading: false, error: getErrorMessage(e) }));
     return () => { live = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
   return state;
 }
